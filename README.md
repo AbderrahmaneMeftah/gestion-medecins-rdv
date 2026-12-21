@@ -12,6 +12,7 @@ Projet scolaire EMSI (3IIR), sujet n°19. Cette application web permet aux patie
 ## Documentation
 
 - [Cahier des charges](docs/01-cahier-des-charges.md)
+- [Modèle logique des données (MLD)](docs/03-MLD.md)
 
 ## Statut
 
