@@ -55,7 +55,7 @@ CREATE TABLE rendez_vous (
     statut ENUM('en_attente','confirme','annule','termine') NOT NULL DEFAULT 'en_attente',
     lien_teleconsultation VARCHAR(255),
     id_patient INT NOT NULL,
-    id_creneau INT NOT NULL UNIQUE,
+    id_creneau INT NOT NULL,
     FOREIGN KEY (id_patient) REFERENCES patient(id_patient) ON DELETE CASCADE,
     FOREIGN KEY (id_creneau) REFERENCES creneau(id_creneau) ON DELETE CASCADE
 );

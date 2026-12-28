@@ -45,7 +45,7 @@ Développer une application web permettant aux patients de trouver un médecin e
 
 1. Un médecin appartient à une seule spécialité ; une spécialité regroupe plusieurs médecins.
 2. Un médecin propose plusieurs créneaux.
-3. Un créneau ne peut être réservé que par un seul rendez-vous.
+3. Un créneau ne peut avoir qu'un seul rendez-vous actif (non annulé) à la fois ; après une annulation, il redevient disponible.
 4. Un rendez-vous concerne un seul patient et un seul médecin.
 5. Un patient peut avoir plusieurs rendez-vous.
 6. Statuts d'un rendez-vous : en attente, confirmé, annulé, terminé.

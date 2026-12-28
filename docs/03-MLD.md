@@ -24,7 +24,7 @@ Notation : la clé primaire est placée en premier, et les clés étrangères so
 | utilisateur – patient | 1:1 | `patient.id_utilisateur` (UNIQUE) |
 | medecin – creneau | 1:N | `creneau.id_medecin` |
 | patient – rendez_vous | 1:N | `rendez_vous.id_patient` |
-| creneau – rendez_vous | 1:1 | `rendez_vous.id_creneau` (UNIQUE) |
+| creneau – rendez_vous | 1:N | `rendez_vous.id_creneau` |
 
 Les relations 1:1 sont obtenues grâce à une contrainte `UNIQUE` sur la clé étrangère.
 
@@ -32,7 +32,7 @@ Les relations 1:1 sont obtenues grâce à une contrainte `UNIQUE` sur la clé é
 
 - **UTILISATEUR** contient les informations de connexion pour les trois rôles (administrateur, médecin, patient). MEDECIN et PATIENT y sont rattachés par une relation 1:1.
 - **RENDEZ_VOUS** atteint le médecin à travers **CRENEAU**. La table ne contient donc pas de `id_medecin`, ce qui évite une redondance.
-- La contrainte `UNIQUE` sur `rendez_vous.id_creneau` empêche la double réservation d'un même créneau (règle de gestion 3).
+- `rendez_vous.id_creneau` n'a pas de contrainte `UNIQUE` : un créneau annulé peut être réservé de nouveau et l'historique est conservé. L'application vérifie qu'il n'existe qu'un seul rendez-vous actif par créneau (règle de gestion 3).
 - Le type `ENUM` sur `rendez_vous.statut` limite les valeurs à : en attente, confirmé, annulé, terminé (règle de gestion 6).
 
 ## Script SQL
